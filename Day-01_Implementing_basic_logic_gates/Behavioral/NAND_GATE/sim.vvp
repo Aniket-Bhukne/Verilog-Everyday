@@ -1,0 +1,68 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\va_math.vpi";
+S_0000021d96d553e0 .scope module, "tb_nand_gate" "tb_nand_gate" 2 2;
+ .timescale -12 -12;
+v0000021d96d09700_0 .var "a", 0 0;
+v0000021d96d55700_0 .var "b", 0 0;
+v0000021d96d557a0_0 .net "y", 0 0, v0000021d96d09440_0;  1 drivers
+S_0000021d96d55570 .scope module, "uut" "nand_gate" 2 6, 3 1 0, S_0000021d96d553e0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "y";
+v0000021d96d06ac0_0 .net "a", 0 0, v0000021d96d09700_0;  1 drivers
+v0000021d96d06840_0 .net "b", 0 0, v0000021d96d55700_0;  1 drivers
+v0000021d96d09440_0 .var "y", 0 0;
+E_0000021d96d0bf20 .event anyedge, v0000021d96d06ac0_0, v0000021d96d06840_0;
+    .scope S_0000021d96d55570;
+T_0 ;
+    %wait E_0000021d96d0bf20;
+    %load/vec4 v0000021d96d06ac0_0;
+    %load/vec4 v0000021d96d06840_0;
+    %and;
+    %inv;
+    %store/vec4 v0000021d96d09440_0, 0, 1;
+    %jmp T_0;
+    .thread T_0, $push;
+    .scope S_0000021d96d553e0;
+T_1 ;
+    %vpi_call 2 13 "$dumpfile", "dump.vcd" {0 0 0};
+    %vpi_call 2 14 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000021d96d553e0 {0 0 0};
+    %vpi_call 2 16 "$display", "A | B | Y | TIME" {0 0 0};
+    %vpi_call 2 17 "$monitor", "%b %b %b %t", v0000021d96d09700_0, v0000021d96d55700_0, v0000021d96d557a0_0, $time {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021d96d09700_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021d96d55700_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021d96d09700_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000021d96d55700_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000021d96d09700_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021d96d55700_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000021d96d09700_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000021d96d55700_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 29 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_nand_gate.v";
+    "nand_gate.v";
