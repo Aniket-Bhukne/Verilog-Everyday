@@ -1,0 +1,35 @@
+Day 01 – Basic Logic Gates Using Verilog HDL
+
+Objective
+
+To understand and implement fundamental digital logic gates using Verilog HDL and verify their functionality through simulation and waveform.
+
+Logic Gates Implemented
+
+1. AND Gate
+2. OR Gate
+3. NOT Gate
+4. NAND Gate
+5. NOR Gate
+6. XOR Gate
+7. XNOR Gate
+
+RTL Modelling Techniques
+
+- Dataflow Modelling
+- Behavioral Modelling
+-Structural Modelling 
+
+Tools Used
+
+- Verilog HDL
+- Visual Studio Code
+- Icarus Verilog
+- GTKWave
+
+Verification
+
+Each logic gate is verified using a separate testbench.
+Simulation waveforms are generated and inspected using GTKWave to verify the output against the expected truth table.
+Learning Outcome
+Understood basic logic operations, Verilog syntax, RTL modelling techniques, testbench creation and waveform verification.
