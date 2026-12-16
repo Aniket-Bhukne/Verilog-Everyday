@@ -1,5 +1,7 @@
 module nor_gate (
-    input a, input b, output y
+   input a, input b, output reg y
 );
-    assign y=~(a|b);
+    always @(*) begin
+        y=~(a|b);
+    end
 endmodule
