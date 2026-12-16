@@ -1,0 +1,49 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\va_math.vpi";
+S_00000167edd65250 .scope module, "tb_not_gate" "tb_not_gate" 2 2;
+ .timescale -9 -12;
+v00000167edd65570_0 .var "a", 0 0;
+v00000167edd65610_0 .net "y", 0 0, v00000167edd16d50_0;  1 drivers
+S_00000167edd653e0 .scope module, "uut" "not_gate" 2 6, 3 1 0, S_00000167edd65250;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /OUTPUT 1 "y";
+v00000167edd16ac0_0 .net "a", 0 0, v00000167edd65570_0;  1 drivers
+v00000167edd16d50_0 .var "y", 0 0;
+E_00000167edd18800 .event anyedge, v00000167edd16ac0_0;
+    .scope S_00000167edd653e0;
+T_0 ;
+    %wait E_00000167edd18800;
+    %load/vec4 v00000167edd16ac0_0;
+    %inv;
+    %store/vec4 v00000167edd16d50_0, 0, 1;
+    %jmp T_0;
+    .thread T_0, $push;
+    .scope S_00000167edd65250;
+T_1 ;
+    %vpi_call 2 8 "$dumpfile", "dump.vcd" {0 0 0};
+    %vpi_call 2 9 "$dumpvars", 32'sb00000000000000000000000000000000, S_00000167edd65250 {0 0 0};
+    %vpi_call 2 11 "$display", "A | Y | TIME" {0 0 0};
+    %vpi_call 2 12 "$monitor", "%b %b %t", v00000167edd65570_0, v00000167edd65610_0, $time {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000167edd65570_0, 0, 1;
+    %delay 1000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000167edd65570_0, 0, 1;
+    %delay 1000, 0;
+    %vpi_call 2 16 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_not_gate.v";
+    "not_gate.v";
