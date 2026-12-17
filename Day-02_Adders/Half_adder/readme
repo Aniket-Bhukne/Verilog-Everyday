@@ -1,0 +1,3 @@
+half adder uses two input and gives two outputs(sum and carry)
+but the problem with half adder is it cannot accept input of carry from previous addition
+
