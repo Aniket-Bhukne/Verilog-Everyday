@@ -1,0 +1,26 @@
+# Day 2 – Adders
+Designed and implemented Half Adders and Full Adders using Verilog HDL. Explored their Boolean expressions, truth tables, K-map simplification, 
+and implementation through all three Verilog modeling styles.
+
+## Topics Covered
+- Half Adder and Full Adder design
+- Truth table analysis
+- Boolean algebra and logic expressions
+- K-map simplification for Full Adder
+- Sum and Carry generation
+- Gate-level logic implementation
+
+## Modeling Styles Implemented
+1. Behavioral Modeling
+2. Dataflow Modeling
+3. Structural Modeling
+
+## Verification
+- Developed testbenches for Half Adder and Full Adder.
+- Simulated all possible input combinations.
+- Verified Sum and Carry outputs against expected results.
+
+## Tools Used
+- Icarus Verilog
+- GTKWave
+- Visual Studio Code
