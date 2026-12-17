@@ -1,0 +1,40 @@
+ unlike half adder, the full adder have A, B ,Cin as input, where Cin is carry of previous addition.
+and sum and Cout as output 
+
+here since there are three inputs, the input combination is of 8, we can put each combination manually 
+like a=1'b0; b=1'b0; cin=1'b0 but we can make life easy by assign for loop, who does the particular work for particular iteration 
+
+we will also be using Concatenation.
+
+when used to join multiple signals or bits, the operation is called Concatenation.
+
+{a,b,cin} = 3 means  {a,b,cin} = 1 'b011 which means a=0,b=1 , cin=1
+similarly
+{a,b,cin} =0 means  {a,b,cin} = 1 'b000
+{a,b,cin} =1 means  {a,b,cin} = 1 'b001
+{a,b,cin} =2 means  {a,b,cin} = 1 'b010
+{a,b,cin} =3 means  {a,b,cin} = 1 'b011
+{a,b,cin} =4 means  {a,b,cin} = 1 'b100
+{a,b,cin} =5 means  {a,b,cin} = 1 'b101
+{a,b,cin} =6 means  {a,b,cin} = 1 'b110
+{a,b,cin} =7 means  {a,b,cin} = 1 'b111
+
+if you look closely we are just changing individual signal
+so we just need to iterate i from 0 to 7
+
+but heres thing when we declare i as integer, in Verilog, integer is 32bit signed number 
+so i=6 means 000000000000000000000000000000000110
+but we want its 3bits only, hence i[2:0]
+this is called as defining a range.
+writing i=6 will also produce same result because Verilog takes LSBs and discards higher bits 
+
+//Self checking testbench 
+we declared reg [1:0] expected ;
+WHY? because we want to check result generated from full adder is same as expected result
+this is called as self checking testbench
+
+now why its 2 bit? i.e [1:0]? because we just want to compare it with sum and Cout. 
+example, expected = a+b+cin = 1 + 1 +1 = 3 = 011 (take only 11) since it's range [1:0]
+
+so, {Cout , sum } = 1 1 now compare, 
+This is done to check if our Adder is producing a result we want or not.
