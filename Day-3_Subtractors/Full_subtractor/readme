@@ -1,0 +1,22 @@
+FULL SUBTRACTOR – VERILOG HDL
+
+Description:
+A Full Subtractor is a combinational logic circuit that performs the subtraction of two single-bit binary inputs along with a borrow input from the previous stage.
+
+It produces two outputs: Difference and Borrow Out.
+
+This project focuses on designing and verifying a Full Subtractor using Verilog HDL with different modeling styles.
+
+Boolean Expressions:
+Difference = A XOR B XOR Bin
+Borrow Out = A'B + A'Bin + BBin
+
+Implementation:
+Dataflow Modeling
+Gate-Level (Structural) Modeling
+Behavioral Modeling
+
+Verification:
+Tested all 8 possible input combinations using a Verilog testbench and verified the outputs through simulation.
+
+Tools: Icarus Verilog, GTKWave, Visual Studio Code.
