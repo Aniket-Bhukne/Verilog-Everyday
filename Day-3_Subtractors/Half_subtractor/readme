@@ -1,0 +1,22 @@
+half subtractor is combinational logic circuit  which performs subtraction of two single bit binary numbers
+
+there are two inputs and it produces two output(difference and borrow)
+
+difference represents the result of subtraction while
+Borrow represents, is the borrow has been taken from next higher bit order
+
+half subtractor does not have borrow input from previous subtraction
+
+Boolean Expressions:
+Difference = A XOR B
+Borrow = A'B
+
+Implementation:
+Dataflow Modeling
+Gate-Level (Structural) Modeling
+Behavioral Modeling
+
+Verification:
+Tested all 4 possible input combinations using a Verilog testbench and verified the outputs through simulation.
+
+Tools: Icarus Verilog, GTKWave, Visual Studio Code.
