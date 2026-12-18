@@ -1,0 +1,101 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\va_math.vpi";
+S_000001e18f03cdf0 .scope module, "tb_structural_fulLSub" "tb_structural_fulLSub" 2 2;
+ .timescale -9 -12;
+v000001e18f0842d0_0 .var "a", 0 0;
+v000001e18f0838d0_0 .var "b", 0 0;
+v000001e18f084370_0 .var "bin", 0 0;
+v000001e18f083ab0_0 .net "bout", 0 0, L_000001e18f03b060;  1 drivers
+v000001e18f083970_0 .net "diff", 0 0, L_000001e18f03b140;  1 drivers
+v000001e18f083b50_0 .var "expected", 1 0;
+v000001e18f083bf0_0 .var/i "i", 31 0;
+S_000001e18f03cf80 .scope module, "dut" "structural_fullSub" 2 8, 3 1 0, S_000001e18f03cdf0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "bin";
+    .port_info 3 /OUTPUT 1 "bout";
+    .port_info 4 /OUTPUT 1 "diff";
+L_000001e18f03b370 .functor XOR 1, v000001e18f0842d0_0, v000001e18f0838d0_0, C4<0>, C4<0>;
+L_000001e18f03b140 .functor XOR 1, L_000001e18f03b370, v000001e18f084370_0, C4<0>, C4<0>;
+L_000001e18f03b530 .functor NOT 1, v000001e18f0842d0_0, C4<0>, C4<0>, C4<0>;
+L_000001e18f03b290 .functor AND 1, L_000001e18f03b530, v000001e18f084370_0, C4<1>, C4<1>;
+L_000001e18f03b3e0 .functor AND 1, L_000001e18f03b530, v000001e18f0838d0_0, C4<1>, C4<1>;
+L_000001e18f03b5a0 .functor AND 1, v000001e18f0838d0_0, v000001e18f084370_0, C4<1>, C4<1>;
+L_000001e18f03af80 .functor OR 1, L_000001e18f03b3e0, L_000001e18f03b5a0, C4<0>, C4<0>;
+L_000001e18f03b060 .functor OR 1, L_000001e18f03b290, L_000001e18f03af80, C4<0>, C4<0>;
+v000001e18f075220_0 .net "a", 0 0, v000001e18f0842d0_0;  1 drivers
+v000001e18f036870_0 .net "a_bar", 0 0, L_000001e18f03b530;  1 drivers
+v000001e18f036ad0_0 .net "b", 0 0, v000001e18f0838d0_0;  1 drivers
+v000001e18f03d110_0 .net "bin", 0 0, v000001e18f084370_0;  1 drivers
+v000001e18f03d1b0_0 .net "bout", 0 0, L_000001e18f03b060;  alias, 1 drivers
+v000001e18f0756b0_0 .net "diff", 0 0, L_000001e18f03b140;  alias, 1 drivers
+v000001e18f075750_0 .net "w1", 0 0, L_000001e18f03b370;  1 drivers
+v000001e18f0757f0_0 .net "w2", 0 0, L_000001e18f03b290;  1 drivers
+v000001e18f083790_0 .net "w3", 0 0, L_000001e18f03b3e0;  1 drivers
+v000001e18f083a10_0 .net "w4", 0 0, L_000001e18f03b5a0;  1 drivers
+v000001e18f084190_0 .net "w5", 0 0, L_000001e18f03af80;  1 drivers
+    .scope S_000001e18f03cdf0;
+T_0 ;
+    %vpi_call 2 17 "$dumpfile", "structural_fullSub_waveform.vcd" {0 0 0};
+    %vpi_call 2 18 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001e18f03cdf0 {0 0 0};
+    %vpi_call 2 20 "$monitor", "a=%b | b=%b | bin=%b | bout=%b | diff=%b", v000001e18f0842d0_0, v000001e18f0838d0_0, v000001e18f084370_0, v000001e18f083ab0_0, v000001e18f083970_0 {0 0 0};
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v000001e18f083bf0_0, 0, 32;
+T_0.0 ;
+    %load/vec4 v000001e18f083bf0_0;
+    %cmpi/s 8, 0, 32;
+    %jmp/0xz T_0.1, 5;
+    %load/vec4 v000001e18f083bf0_0;
+    %parti/s 3, 0, 2;
+    %split/vec4 1;
+    %store/vec4 v000001e18f084370_0, 0, 1;
+    %split/vec4 1;
+    %store/vec4 v000001e18f0838d0_0, 0, 1;
+    %store/vec4 v000001e18f0842d0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %load/vec4 v000001e18f0842d0_0;
+    %concat/vec4; draw_concat_vec4
+    %pushi/vec4 0, 0, 1;
+    %load/vec4 v000001e18f0838d0_0;
+    %concat/vec4; draw_concat_vec4
+    %sub;
+    %pushi/vec4 0, 0, 1;
+    %load/vec4 v000001e18f084370_0;
+    %concat/vec4; draw_concat_vec4
+    %sub;
+    %store/vec4 v000001e18f083b50_0, 0, 2;
+    %delay 10000, 0;
+    %load/vec4 v000001e18f083b50_0;
+    %load/vec4 v000001e18f083ab0_0;
+    %load/vec4 v000001e18f083970_0;
+    %concat/vec4; draw_concat_vec4
+    %cmp/ne;
+    %jmp/0xz  T_0.2, 4;
+    %vpi_call 2 28 "$display", "ERROR!, bout=%b | diff=%b | expected=%b", v000001e18f083ab0_0, v000001e18f083970_0, v000001e18f083b50_0 {0 0 0};
+    %jmp T_0.3;
+T_0.2 ;
+    %vpi_call 2 31 "$display", "Pass" {0 0 0};
+T_0.3 ;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v000001e18f083bf0_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %store/vec4 v000001e18f083bf0_0, 0, 32;
+    %jmp T_0.0;
+T_0.1 ;
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_structural_fullSub.v";
+    "structural_fullSub.v";
