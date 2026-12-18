@@ -1,0 +1,16 @@
+DAY 3 – BINARY SUBTRACTORS
+
+Topics Covered:
+1. Half Subtractor
+2. Full Subtractor
+
+Implemented both circuits using Dataflow, Gate-Level (Structural), and Behavioral Modeling.
+
+Verification:
+Created testbenches to test all possible input combinations and verified the outputs using simulation.
+
+Tools Used:
+Icarus Verilog, GTKWave, Visual Studio Code.
+
+Key Learning:
+Understood binary subtraction, borrow generation, Boolean expressions, and different Verilog modeling styles.
