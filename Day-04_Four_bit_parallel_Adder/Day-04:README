@@ -1,0 +1,14 @@
+Day 4 – 4-Bit Parallel Adder
+
+Designed and implemented a 4-bit Parallel Adder (Ripple Carry Adder) using Verilog HDL.
+
+The design uses four Full Adder modules connected in series, where the carry output of each stage is passed to the next stage.
+
+Implemented using Structural Modelling with gate-level Full Adder design.
+
+**Key Concepts:**
+- Hierarchical module instantiation
+- Structural modelling
+- Carry propagation
+- Named port connections
+- Testbench verification and waveform simulation
