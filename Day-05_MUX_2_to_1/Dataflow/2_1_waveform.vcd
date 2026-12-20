@@ -1,0 +1,40 @@
+$date
+	Sun Dec 20 13:45:50 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_mux_2_1 $end
+$var wire 16 ! y [15:0] $end
+$var reg 16 " i0 [15:0] $end
+$var reg 16 # i1 [15:0] $end
+$var reg 1 $ s $end
+$scope module dut $end
+$var wire 16 % i0 [15:0] $end
+$var wire 16 & i1 [15:0] $end
+$var wire 1 $ s $end
+$var wire 16 ' y [15:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b100100100110000 '
+b100100100110001 &
+b100100100110000 %
+0$
+b100100100110001 #
+b100100100110000 "
+b100100100110000 !
+$end
+#10
+b100100100110001 !
+b100100100110001 '
+1$
+#20

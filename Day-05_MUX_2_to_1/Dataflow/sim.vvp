@@ -1,0 +1,68 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\va_math.vpi";
+S_000001e318445870 .scope module, "tb_mux_2_1" "tb_mux_2_1" 2 2;
+ .timescale -12 -12;
+v000001e31848db70_0 .var "i0", 15 0;
+v000001e31848dc10_0 .var "i1", 15 0;
+v000001e31848dcb0_0 .var "s", 0 0;
+v000001e31848dee0_0 .net "y", 15 0, L_000001e31848f540;  1 drivers
+S_000001e318445a00 .scope module, "dut" "dataflow_mux_2_1" 2 8, 3 1 0, S_000001e318445870;
+ .timescale 0 0;
+    .port_info 0 /INPUT 16 "i0";
+    .port_info 1 /INPUT 16 "i1";
+    .port_info 2 /INPUT 1 "s";
+    .port_info 3 /OUTPUT 16 "y";
+L_000001e318196d30 .functor NOT 1, v000001e31848dcb0_0, C4<0>, C4<0>, C4<0>;
+L_000001e318196f70 .functor AND 16, L_000001e31848e0c0, v000001e31848db70_0, C4<1111111111111111>, C4<1111111111111111>;
+L_000001e31848edf0 .functor AND 16, L_000001e31848e840, v000001e31848dc10_0, C4<1111111111111111>, C4<1111111111111111>;
+L_000001e31848f540 .functor OR 16, L_000001e318196f70, L_000001e31848edf0, C4<0000000000000000>, C4<0000000000000000>;
+v000001e31819a5d0_0 .net *"_ivl_0", 0 0, L_000001e318196d30;  1 drivers
+v000001e318196960_0 .net *"_ivl_2", 15 0, L_000001e31848e0c0;  1 drivers
+v000001e318445b90_0 .net *"_ivl_4", 15 0, L_000001e318196f70;  1 drivers
+v000001e318445c30_0 .net *"_ivl_6", 15 0, L_000001e31848e840;  1 drivers
+v000001e31848d850_0 .net *"_ivl_8", 15 0, L_000001e31848edf0;  1 drivers
+v000001e31848d8f0_0 .net "i0", 15 0, v000001e31848db70_0;  1 drivers
+v000001e31848d990_0 .net "i1", 15 0, v000001e31848dc10_0;  1 drivers
+v000001e31848da30_0 .net "s", 0 0, v000001e31848dcb0_0;  1 drivers
+v000001e31848dad0_0 .net "y", 15 0, L_000001e31848f540;  alias, 1 drivers
+LS_000001e31848e0c0_0_0 .concat [ 1 1 1 1], L_000001e318196d30, L_000001e318196d30, L_000001e318196d30, L_000001e318196d30;
+LS_000001e31848e0c0_0_4 .concat [ 1 1 1 1], L_000001e318196d30, L_000001e318196d30, L_000001e318196d30, L_000001e318196d30;
+LS_000001e31848e0c0_0_8 .concat [ 1 1 1 1], L_000001e318196d30, L_000001e318196d30, L_000001e318196d30, L_000001e318196d30;
+LS_000001e31848e0c0_0_12 .concat [ 1 1 1 1], L_000001e318196d30, L_000001e318196d30, L_000001e318196d30, L_000001e318196d30;
+L_000001e31848e0c0 .concat [ 4 4 4 4], LS_000001e31848e0c0_0_0, LS_000001e31848e0c0_0_4, LS_000001e31848e0c0_0_8, LS_000001e31848e0c0_0_12;
+LS_000001e31848e840_0_0 .concat [ 1 1 1 1], v000001e31848dcb0_0, v000001e31848dcb0_0, v000001e31848dcb0_0, v000001e31848dcb0_0;
+LS_000001e31848e840_0_4 .concat [ 1 1 1 1], v000001e31848dcb0_0, v000001e31848dcb0_0, v000001e31848dcb0_0, v000001e31848dcb0_0;
+LS_000001e31848e840_0_8 .concat [ 1 1 1 1], v000001e31848dcb0_0, v000001e31848dcb0_0, v000001e31848dcb0_0, v000001e31848dcb0_0;
+LS_000001e31848e840_0_12 .concat [ 1 1 1 1], v000001e31848dcb0_0, v000001e31848dcb0_0, v000001e31848dcb0_0, v000001e31848dcb0_0;
+L_000001e31848e840 .concat [ 4 4 4 4], LS_000001e31848e840_0_0, LS_000001e31848e840_0_4, LS_000001e31848e840_0_8, LS_000001e31848e840_0_12;
+    .scope S_000001e318445870;
+T_0 ;
+    %vpi_call 2 16 "$monitor", "i0=%s | i1=%s | s=%b | y =%s | time=%0t", v000001e31848db70_0, v000001e31848dc10_0, v000001e31848dcb0_0, v000001e31848dee0_0, $time {0 0 0};
+    %pushi/vec4 18736, 0, 16; draw_string_vec4
+    %store/vec4 v000001e31848db70_0, 0, 16;
+    %pushi/vec4 18737, 0, 16; draw_string_vec4
+    %store/vec4 v000001e31848dc10_0, 0, 16;
+    %vpi_call 2 21 "$dumpfile", "2_1_waveform.vcd" {0 0 0};
+    %vpi_call 2 22 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001e318445870 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001e31848dcb0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001e31848dcb0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 26 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_mux_2_1.v";
+    "dataflow_mux_2_1.v";
