@@ -1,0 +1,13 @@
+In this I will implement 
+2:1 MUX -> I will perform 2:1 MUX using dataflow, structural, behavioral modeling
+
+new thing I will learn:
+1. Case statement In behavioral modelling 
+2. Replication operator, since I'm using 16 bit inputs, I will eventually have to replicate s 16 times to perform bitwise operations
+
+e.g.: reg [15:0}i0 = "I0" 
+so when doing (~s&i0) -> i have to replicate s 16 times 
+suppose, s=0 and i0="I0" 
+s=0 -> {16{s}} & i0 = {0000000000000000 & i0}
+
+this is because each character is of 8 bit, and I'm using "I0", so i0="I0" becomes 8*2=16 bit 
