@@ -1,0 +1,77 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\va_math.vpi";
+S_000002398f6a5d10 .scope module, "tb_behavioural_2_1_mux" "tb_behavioural_2_1_mux" 2 2;
+ .timescale -12 -12;
+v000002398f6a60d0_0 .var "i0", 15 0;
+v000002398f7b99a0_0 .var "i1", 15 0;
+v000002398f7b9a40_0 .var "s", 0 0;
+v000002398f7bb880_0 .net "y", 15 0, v000002398f6a6030_0;  1 drivers
+S_000002398f6a5ea0 .scope module, "dut" "behavioural_2_1_mux" 2 8, 3 1 0, S_000002398f6a5d10;
+ .timescale 0 0;
+    .port_info 0 /INPUT 16 "i0";
+    .port_info 1 /INPUT 16 "i1";
+    .port_info 2 /INPUT 1 "s";
+    .port_info 3 /OUTPUT 16 "y";
+v000002398f7b6d30_0 .net "i0", 15 0, v000002398f6a60d0_0;  1 drivers
+v000002398f7b6960_0 .net "i1", 15 0, v000002398f7b99a0_0;  1 drivers
+v000002398f7ba290_0 .net "s", 0 0, v000002398f7b9a40_0;  1 drivers
+v000002398f6a6030_0 .var "y", 15 0;
+E_000002398f7bc840 .event anyedge, v000002398f7ba290_0, v000002398f7b6d30_0, v000002398f7b6960_0;
+    .scope S_000002398f6a5ea0;
+T_0 ;
+    %wait E_000002398f7bc840;
+    %load/vec4 v000002398f7ba290_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 1;
+    %cmp/u;
+    %jmp/1 T_0.0, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 1;
+    %cmp/u;
+    %jmp/1 T_0.1, 6;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v000002398f6a6030_0, 0, 16;
+    %jmp T_0.3;
+T_0.0 ;
+    %load/vec4 v000002398f7b6d30_0;
+    %store/vec4 v000002398f6a6030_0, 0, 16;
+    %jmp T_0.3;
+T_0.1 ;
+    %load/vec4 v000002398f7b6960_0;
+    %store/vec4 v000002398f6a6030_0, 0, 16;
+    %jmp T_0.3;
+T_0.3 ;
+    %pop/vec4 1;
+    %jmp T_0;
+    .thread T_0, $push;
+    .scope S_000002398f6a5d10;
+T_1 ;
+    %vpi_call 2 16 "$dumpfile", "behavioural_2_1_waveform.vcd" {0 0 0};
+    %vpi_call 2 17 "$dumpvars", 32'sb00000000000000000000000000000000, S_000002398f6a5d10 {0 0 0};
+    %vpi_call 2 19 "$monitor", "i0=%s | i1=%s | s=%b | y =%s | time=%0t", v000002398f6a60d0_0, v000002398f7b99a0_0, v000002398f7b9a40_0, v000002398f7bb880_0, $time {0 0 0};
+    %pushi/vec4 18736, 0, 16; draw_string_vec4
+    %store/vec4 v000002398f6a60d0_0, 0, 16;
+    %pushi/vec4 18737, 0, 16; draw_string_vec4
+    %store/vec4 v000002398f7b99a0_0, 0, 16;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000002398f7b9a40_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000002398f7b9a40_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 26 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_behavioural_2_1_mux.v";
+    "behavioural_2_1_mux.v";
