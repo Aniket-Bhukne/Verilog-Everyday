@@ -1,0 +1,108 @@
+$date
+	Mon Dec 21 21:03:27 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_MUX_4isTo1 $end
+$var wire 16 ! y [15:0] $end
+$var reg 16 " i0 [15:0] $end
+$var reg 16 # i1 [15:0] $end
+$var reg 16 $ i2 [15:0] $end
+$var reg 16 % i3 [15:0] $end
+$var reg 2 & s [1:0] $end
+$scope module dut $end
+$var wire 16 ' i0 [15:0] $end
+$var wire 16 ( i1 [15:0] $end
+$var wire 16 ) i2 [15:0] $end
+$var wire 16 * i3 [15:0] $end
+$var wire 2 + s [1:0] $end
+$var wire 16 , y [15:0] $end
+$var wire 16 - mux_2 [15:0] $end
+$var wire 16 . mux_1 [15:0] $end
+$scope module m1 $end
+$var wire 16 / a [15:0] $end
+$var wire 16 0 b [15:0] $end
+$var wire 1 1 select $end
+$var wire 16 2 out [15:0] $end
+$upscope $end
+$scope module m2 $end
+$var wire 16 3 a [15:0] $end
+$var wire 16 4 b [15:0] $end
+$var wire 1 5 select $end
+$var wire 16 6 out [15:0] $end
+$upscope $end
+$scope module m3 $end
+$var wire 16 7 a [15:0] $end
+$var wire 16 8 b [15:0] $end
+$var wire 1 9 select $end
+$var wire 16 : out [15:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b100100100110000 :
+09
+b100100100110010 8
+b100100100110000 7
+b100100100110010 6
+05
+b100100100110011 4
+b100100100110010 3
+b100100100110000 2
+01
+b100100100110001 0
+b100100100110000 /
+b100100100110000 .
+b100100100110010 -
+b100100100110000 ,
+b0 +
+b100100100110011 *
+b100100100110010 )
+b100100100110001 (
+b100100100110000 '
+b0 &
+b100100100110011 %
+b100100100110010 $
+b100100100110001 #
+b100100100110000 "
+b100100100110000 !
+$end
+#10
+b100100100110010 !
+b100100100110010 ,
+b100100100110010 :
+19
+b1 &
+b1 +
+#20
+b100100100110001 .
+b100100100110001 2
+b100100100110001 7
+b100100100110011 -
+b100100100110011 6
+b100100100110011 8
+b100100100110001 !
+b100100100110001 ,
+b100100100110001 :
+11
+15
+09
+b10 &
+b10 +
+#30
+b100100100110011 !
+b100100100110011 ,
+b100100100110011 :
+19
+b11 &
+b11 +
+#40
