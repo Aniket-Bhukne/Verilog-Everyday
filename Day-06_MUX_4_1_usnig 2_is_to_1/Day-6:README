@@ -1,0 +1,16 @@
+# 16-Bit 4:1 Multiplexer Using 2:1 Multiplexers
+A behavioural and dataflow Verilog implementation of a 16-bit 4:1 multiplexer built hierarchically from three 16-bit 2:1 multiplexers, along with a simulation testbench 
+
+
+## Select-Line Mapping Note
+
+In the current `MUX_4isTo1_using_2isTo1` instantiation:
+
+- `m1` selects between `i0` and `i1` using `s[1]` (`mux_1`).
+- `m2` selects between `i2` and `i3` using `s[1]` (`mux_2`).
+- `m3` selects between `mux_1` and `mux_2` using `s[0]` (`y`).
+
+Because `s[1]` and `s[0]` are wired in that order, the testbench applies `s` in the sequence `2'b00`, `2'b10`, `2'b01`, `2'b11` so `y` outputs `I0`, `I1`, `I2`, and `I3` respectively.
+
+> **Standard convention note: Most Verilog designs and graders expect `s[0]` on the first stage (`m1`, `m2`) and `s[1]` on the final stage (`m3`) so sequential `2'b00`, `2'b01`, `2'b10`, `2'b11` maps directly to `i0`, `i1`, `i2`, `i3`.
+
