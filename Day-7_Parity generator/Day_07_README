@@ -1,0 +1,32 @@
+Day 7 – Parity Generator
+
+Overview
+
+A Parity Generator is a combinational logic circuit used to generate an additional bit (parity bit) 
+for binary data. This bit helps detect errors during data transmission and storage.
+
+This project implements both Even Parity and Odd Parity Generators using Verilog HDL.
+Types of Parity Generators
+
+1. Even Parity Generator
+Generates a parity bit such that the total number of logic 1s in the output data, including the parity bit, is even.
+
+2. Odd Parity Generator
+Generates a parity bit such that the total number of logic 1s in the output data, including the parity bit, is odd.
+
+Implementation Details
+Both parity generators are implemented using three Verilog modeling styles:
+Behavioral Modeling
+Dataflow Modeling
+Structural Modeling
+
+Input: 3-bit binary data (num[2:0])
+Output:p – Generated parity bit.
+num_with_p_bit – 4-bit output containing original data and parity bit.
+
+Logic Expressions
+Even Parity:
+P = A ⊕ B ⊕ C
+
+Odd Parity:
+P = ~(A ⊕ B ⊕ C)
