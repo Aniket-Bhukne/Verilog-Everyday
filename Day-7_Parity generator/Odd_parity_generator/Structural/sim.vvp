@@ -1,0 +1,70 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\MYFILE~1\APPs\iverilog\lib\ivl\va_math.vpi";
+S_00000256cea546c0 .scope module, "tb_odd_p_generator" "tb_odd_p_generator" 2 2;
+ .timescale -12 -12;
+v00000256ceaad850_0 .var/i "i", 31 0;
+v00000256ceaad8f0_0 .var "num", 2 0;
+v00000256ceaad9e0_0 .net "num_with_p_bit", 3 0, L_00000256ceaada80;  1 drivers
+v00000256ceaae480_0 .net "p", 0 0, L_00000256cea1bdd0;  1 drivers
+S_00000256cea65db0 .scope module, "dut" "struct_odd_p_generator" 2 8, 3 1 0, S_00000256cea546c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 3 "num";
+    .port_info 1 /OUTPUT 1 "p";
+    .port_info 2 /OUTPUT 4 "num_with_p_bit";
+L_00000256cea661c0 .functor XOR 1, L_00000256ceaadd00, L_00000256ceaae700, C4<0>, C4<0>;
+L_00000256cea1bdd0 .functor XOR 1, L_00000256cea661c0, L_00000256ceaae200, C4<0>, C4<0>;
+L_00000256ceaae9a0 .functor NOT 1, L_00000256cea1bdd0, C4<0>, C4<0>, C4<0>;
+v00000256cea16d20_0 .net *"_ivl_1", 0 0, L_00000256ceaadd00;  1 drivers
+v00000256cea16950_0 .net *"_ivl_3", 0 0, L_00000256ceaae700;  1 drivers
+v00000256cea16f40_0 .net *"_ivl_5", 0 0, L_00000256ceaae200;  1 drivers
+v00000256cea1bd30_0 .net "num", 2 0, v00000256ceaad8f0_0;  1 drivers
+v00000256cea65f40_0 .net "num_with_p_bit", 3 0, L_00000256ceaada80;  alias, 1 drivers
+v00000256cea65fe0_0 .net "p", 0 0, L_00000256cea1bdd0;  alias, 1 drivers
+v00000256cea66080_0 .net "p_bar", 0 0, L_00000256ceaae9a0;  1 drivers
+v00000256cea66120_0 .net "w1", 0 0, L_00000256cea661c0;  1 drivers
+L_00000256ceaadd00 .part v00000256ceaad8f0_0, 0, 1;
+L_00000256ceaae700 .part v00000256ceaad8f0_0, 1, 1;
+L_00000256ceaae200 .part v00000256ceaad8f0_0, 2, 1;
+L_00000256ceaada80 .concat [ 1 3 0 0], L_00000256ceaae9a0, v00000256ceaad8f0_0;
+    .scope S_00000256cea546c0;
+T_0 ;
+    %vpi_call 2 15 "$monitor", "NUM=%b | P=%b | OUTPUT=%b", v00000256ceaad8f0_0, v00000256ceaae480_0, v00000256ceaad9e0_0 {0 0 0};
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v00000256ceaad850_0, 0, 32;
+T_0.0 ;
+    %load/vec4 v00000256ceaad850_0;
+    %cmpi/s 8, 0, 32;
+    %jmp/0xz T_0.1, 5;
+    %load/vec4 v00000256ceaad850_0;
+    %parti/s 3, 0, 2;
+    %store/vec4 v00000256ceaad8f0_0, 0, 3;
+    %delay 10, 0;
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v00000256ceaad850_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %store/vec4 v00000256ceaad850_0, 0, 32;
+    %jmp T_0.0;
+T_0.1 ;
+    %vpi_call 2 21 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_00000256cea546c0;
+T_1 ;
+    %vpi_call 2 25 "$dumpfile", "waveform.vcd" {0 0 0};
+    %vpi_call 2 26 "$dumpvars", 32'sb00000000000000000000000000000000, S_00000256cea546c0 {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_odd_p_generator.v";
+    "struct_odd_p_generator.v";
