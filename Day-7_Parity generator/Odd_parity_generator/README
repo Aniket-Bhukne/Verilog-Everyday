@@ -1,0 +1,36 @@
+Odd Parity Generator
+
+Overview
+An Odd Parity Generator is a combinational logic circuit that generates a parity bit to ensure that the total number of logic `1`s in the transmitted data, including the parity bit, is odd.
+
+Logic Expression
+P = ~(A ⊕ B ⊕ C)
+
+The inverted XOR operation generates the required parity bit to make the total number of logic 1s odd.
+ Verilog Implementations
+
+This circuit is implemented using all three modeling styles:
+
+1. Behavioral Modeling – Using an `always @(*)` block and inverted XOR reduction operator.
+2. Dataflow Modeling – Using continuous assignments (`assign`).
+3. Structural Modeling – Using two XOR gates followed by a NOT gate.
+
+Output Format
+num_with_p_bit = {num, p}
+The original 3-bit input is concatenated with the generated parity bit.
+
+Verification
+- All 8 possible combinations of the 3-bit input are tested.
+- Testbench uses a `for` loop to apply input combinations.
+- `$monitor` displays simulation results.
+- `$dumpfile` and `$dumpvars` generate waveform files.
+- GTKWave is used to analyze the output waveforms.
+
+Expected Behavior
+The total number of logic `1`s in `num_with_p_bit` must always be odd.
+
+Tools Used
+- Verilog HDL
+- Icarus Verilog
+- GTKWave
+- VS Code
