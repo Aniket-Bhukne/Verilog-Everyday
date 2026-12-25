@@ -1,0 +1,35 @@
+Even Parity Generator
+
+Overview
+An Even Parity Generator is a combinational logic circuit that generates a parity bit to ensure that the total number of logic `1`s in the transmitted data, including the parity bit, is even.
+
+Logic Expression
+P = A ⊕ B ⊕ C
+
+The XOR operation produces `1` when the number of input 1s is odd. Therefore, the generated parity bit makes the total number of 1s even.
+
+Verilog Implementations
+This circuit is implemented using all three modeling styles:
+1. Behavioral Modeling – Using an `always @(*)` block and XOR reduction operator.
+2. Dataflow Modeling – Using continuous assignments (`assign`).
+3. Structural Modeling – Using primitive XOR gates.
+
+Output Format
+num_with_p_bit = {num, p}
+The original 3-bit input is concatenated with the generated parity bit.
+
+ Verification
+- All 8 possible combinations of the 3-bit input are tested.
+- Testbench uses a `for` loop to apply input combinations.
+- `$monitor` displays simulation results.
+- `$dumpfile` and `$dumpvars` generate waveform files.
+- GTKWave is used to analyze the output waveforms.
+
+Expected Behavior
+The total number of logic `1`s in `num_with_p_bit` must always be even.
+
+Tools Used
+- Verilog HDL
+- Icarus Verilog
+- GTKWave
+- VS Code
