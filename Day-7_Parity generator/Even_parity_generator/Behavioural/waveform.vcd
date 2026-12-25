@@ -1,0 +1,82 @@
+$date
+	Fri Dec 25 12:05:42 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_even_p_generator $end
+$var wire 1 ! p $end
+$var wire 4 " num_with_p_bit [3:0] $end
+$var reg 3 # num [2:0] $end
+$var integer 32 $ i [31:0] $end
+$scope module dut $end
+$var wire 3 % num [2:0] $end
+$var reg 4 & num_with_p_bit [3:0] $end
+$var reg 1 ! p $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 &
+b0 %
+b0 $
+b0 #
+b0 "
+0!
+$end
+#10
+b11 "
+b11 &
+1!
+b1 #
+b1 %
+b1 $
+#20
+b101 "
+b101 &
+b10 #
+b10 %
+b10 $
+#30
+b110 "
+b110 &
+0!
+b11 #
+b11 %
+b11 $
+#40
+b1001 "
+b1001 &
+1!
+b100 #
+b100 %
+b100 $
+#50
+b1010 "
+b1010 &
+0!
+b101 #
+b101 %
+b101 $
+#60
+b1100 "
+b1100 &
+b110 #
+b110 %
+b110 $
+#70
+b1111 "
+b1111 &
+1!
+b111 #
+b111 %
+b111 $
+#80
+b1000 $
